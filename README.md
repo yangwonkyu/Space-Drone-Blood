@@ -51,6 +51,14 @@
 - 유한 상태 머신(Finite State Machine, FSM) 구조를 적용하여 적 드론이 **Idle ➡️ Move ➡️ Attack ➡️ Damage ➡️ Die** 상태 간에 유기적이고 엄격한 규칙에 따라 상태 전이가 일어나도록 구현했습니다.
 - 피격 상태(`Damage`) 전이 시, 일시적으로 에이전트 주행을 멈추고 렌더러의 Material 색상을 붉은색으로 피드백 코루틴 연출을 적용해 타격감을 보완했습니다.
 
+### 4. 게임오버 상태 관리 및 씬 제어 UI (`EndingUI.cs`)
+- 타워의 체력(HP)이 0 이하로 떨어지는 게임 오버 조건 검출 시, `EndingUI` 팝업 시퀀스를 비동기 호출합니다.
+- UGUI 버튼 이벤트 매핑을 통해 씬 재로드(Retry) 및 로비 이동(Quit) 기능의 분기 처리를 유기적으로 조율합니다.
+
+<p align="center">
+  <img src="images/ending_ui.png" width="40%" alt="Ending UI Screen" />
+</p>
+
 #### 📊 시스템 플로우 다이어그램
 ![System Flowchart](images/system_flowchart.png)
 
