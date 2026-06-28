@@ -1,6 +1,8 @@
 # Space Drone Blood (스페이스 드론 블러드)
 > **VR/XR 환경에서 외계 드론의 침공에 맞서 타워를 방어하는 3D 액션 디펜스 게임**
 
+![Main Play Screen](images/main_play.png)
+
 본 프로젝트는 메타버스 아카데미 및 관련 교육 과정을 통해 학습한 **Unity 및 VR/XR 디바이스 연동 기술**을 종합하여 제작한 **1인 개발 디펜스 프로젝트**입니다. 단순한 기능 구현을 넘어, 객체지향 설계(OOP)와 런타임 최적화, 그리고 안정적인 물리 인터랙션을 목표로 개발하였습니다.
 
 ---
@@ -26,6 +28,18 @@
   - **근접 그랩(Direct Grab)**: `Physics.OverlapSphere`로 주변 물체를 일괄 감지한 뒤, 루프를 돌며 가장 가까운 거리에 있는 오브젝트를 수학적 연산(`Vector3.Distance`)으로 탐색하여 특정합니다.
   - **자연스러운 투척**: 그랩을 해제하는 순간 리지드바디의 물리 상태(`isKinematic = false`)를 동적으로 복구하고, 컨트롤러의 실시간 이동 속도와 방향 벡터를 물리 엔진에 전달하여 자연스럽게 날아가도록 제어합니다.
 
+<p align="center">
+  <img src="images/wave_start.png" width="49%" alt="Wave Start Effect" />
+  <img src="images/battle_scene.png" width="49%" alt="Battle Scene UI" />
+</p>
+
+- **실드 돔 연출 및 범위 스킬 연동 (`Shield.cs`)**
+  - 스킬 게이지 충전 시 발동 가능한 실드 돔 배리어 기믹을 구현했습니다. 육각형 패턴의 이펙트 셰이더와 연동하여 기지 영역을 감싸는 동적 방어 연출을 처리합니다.
+
+<p align="center">
+  <img src="images/shield_skill.png" width="60%" alt="Shield Skill Effect" />
+</p>
+
 ### 2. 객체지향 설계(OOP) 기반 터렛 아키텍처
 - **상속을 통한 확장성 설계 (`Turret.cs` ➡️ `TurretAOE.cs`)**
   - 사격 트리거, 감지 범위 체크, `LineRenderer`를 활용한 빔 사격 연출 등 터렛의 기본 로직은 베이스 클래스(`Turret`)에 정의하여 코드의 중복을 제거하였습니다.
@@ -36,6 +50,15 @@
 ### 3. FSM 기반 몬스터 AI 상태 관리 (`DroneAI.cs`)
 - 유한 상태 머신(Finite State Machine, FSM) 구조를 적용하여 적 드론이 **Idle ➡️ Move ➡️ Attack ➡️ Damage ➡️ Die** 상태 간에 유기적이고 엄격한 규칙에 따라 상태 전이가 일어나도록 구현했습니다.
 - 피격 상태(`Damage`) 전이 시, 일시적으로 에이전트 주행을 멈추고 렌더러의 Material 색상을 붉은색으로 피드백 코루틴 연출을 적용해 타격감을 보완했습니다.
+
+#### 📊 시스템 플로우 다이어그램
+![System Flowchart](images/system_flowchart.png)
+
+#### 💻 FSM 주요 구현 코드
+<p align="center">
+  <img src="images/code_fsm_variables.png" width="49%" alt="FSM State Variables" />
+  <img src="images/code_fsm_switch.png" width="49%" alt="FSM Switch Logic" />
+</p>
 
 ---
 
@@ -51,6 +74,9 @@
 - **문제 상황**: 지형에 고저차가 있는 특정 구역에서 적 드론(`NavMeshAgent`)이 타겟(타워)을 추적할 때, Y축(높이) 데이터 편차로 인해 가끔 에이전트의 경로 탐색이 끊기거나 제자리에서 맴도는 현상이 발견되었습니다.
 - **해결 방식**:
   - 3D 공간 상에서 타겟의 실제 위치 좌표를 복사하되, 에이전트의 주행 고도에 해당하는 가상 벡터(Y값을 1f로 고정 보정)를 생성하여 `SetDestination`에 전달함으로써 주행 경로 탐색의 안정성을 100% 확보했습니다.
+
+#### 💻 NavMesh Y축 보정 구현 코드
+![NavMesh Y-Axis Compensation](images/code_drone_move.png)
 
 ### ③ ScriptableObject를 사용한 메모리 최적화 (`DroneAI.cs`)
 - **문제 상황**: 씬에 수십 마리의 드론이 스폰될 때, 각 드론 스크립트마다 이름, 최대 체력, 공격 속도 등 정적 속성 데이터를 개별적으로 들고 있어 불필요한 메모리 낭비와 런타임 성능 파편화 우려가 있었습니다.
