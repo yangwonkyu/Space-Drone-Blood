@@ -28,17 +28,13 @@
   - **근접 그랩(Direct Grab)**: `Physics.OverlapSphere`로 주변 물체를 일괄 감지한 뒤, 루프를 돌며 가장 가까운 거리에 있는 오브젝트를 수학적 연산(`Vector3.Distance`)으로 탐색하여 특정합니다.
   - **자연스러운 투척**: 그랩을 해제하는 순간 리지드바디의 물리 상태(`isKinematic = false`)를 동적으로 복구하고, 컨트롤러의 실시간 이동 속도와 방향 벡터를 물리 엔진에 전달하여 자연스럽게 날아가도록 제어합니다.
 
-<p align="center">
-  <img src="images/wave_start.png" width="49%" alt="Wave Start Effect" />
-  <img src="images/battle_scene.png" width="49%" alt="Battle Scene UI" />
-</p>
+![Wave Start Effect](images/wave_start.png)
+![Battle Scene UI](images/battle_scene.png)
 
 - **실드 돔 연출 및 범위 스킬 연동 (`Shield.cs`)**
   - 스킬 게이지 충전 시 발동 가능한 실드 돔 배리어 기믹을 구현했습니다. 육각형 패턴의 이펙트 셰이더와 연동하여 기지 영역을 감싸는 동적 방어 연출을 처리합니다.
 
-<p align="center">
-  <img src="images/shield_skill.png" width="60%" alt="Shield Skill Effect" />
-</p>
+![Shield Skill Effect](images/shield_skill.png)
 
 ### 2. 객체지향 설계(OOP) 기반 터렛 아키텍처
 - **상속을 통한 확장성 설계 (`Turret.cs` ➡️ `TurretAOE.cs`)**
@@ -55,18 +51,14 @@
 - 타워의 체력(HP)이 0 이하로 떨어지는 게임 오버 조건 검출 시, `EndingUI` 팝업 시퀀스를 비동기 호출합니다.
 - UGUI 버튼 이벤트 매핑을 통해 씬 재로드(Retry) 및 로비 이동(Quit) 기능의 분기 처리를 유기적으로 조율합니다.
 
-<p align="center">
-  <img src="images/ending_ui.png" width="40%" alt="Ending UI Screen" />
-</p>
+![Ending UI Screen](images/ending_ui.png)
 
 #### 📊 시스템 플로우 다이어그램
 ![System Flowchart](images/system_flowchart.png)
 
 #### 💻 FSM 주요 구현 코드
-<p align="center">
-  <img src="images/code_fsm_variables.png" width="49%" alt="FSM State Variables" />
-  <img src="images/code_fsm_switch.png" width="49%" alt="FSM Switch Logic" />
-</p>
+![FSM State Variables](images/code_fsm_variables.png)
+![FSM Switch Logic](images/code_fsm_switch.png)
 
 ---
 
